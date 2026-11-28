@@ -4,21 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is Multi-Concept Interference Schedulable? · Research Projects</title>
-<meta name="description" content="Research project: Is Multi-Concept Interference Schedulable?">
-<link rel="stylesheet" href="../assets/style.css">
+<meta name="description" content="Measuring the structure of collateral damage in diffusion unlearning.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/demo.css">
 </head>
 <body style="--accent:var(--ink-b)">
 <div class="topbar"><div class="topbar-inner">
   <a class="back" href="../">← All projects</a>
   <nav></nav>
 </div></div>
+
 <div class="container hero">
-  <p class="kicker">Project 02</p>
   <h1>Is Multi-Concept Interference Schedulable?</h1>
   <p class="lede">Measuring the structure of collateral damage in diffusion unlearning.</p>
-  
   <div class="downloads"><a class="dl-btn" href="report.pdf">Full report (PDF)</a><a class="dl-btn" href="architecture.pdf">Architecture diagram (PDF)</a><a class="dl-btn" href="README.md">Raw README (Markdown)</a></div>
-</div><div class="container content"><p>Multi-concept unlearning is limited by interference: removing one concept damages others. Recent work names conflicting weight updates as the obstacle without characterising their structure. This asks whether that interference is schedulable, and finds that three plausible ways to schedule it all fail while a fourth, simpler structure holds.</p>
+</div>
+
+<div class="container">
+  <div id="demo"><div class="boot"><span class="dot"></span><span>Starting
+    Python in your browser &hellip;</span></div></div>
+  <p class="demo-note">Everything above runs locally in this tab, on the
+    project's own <code>experiment.py</code> &mdash; no server, and nothing
+    precomputed. The first visit downloads a Python runtime, so give it a
+    moment.</p>
+
+  <details class="more">
+    <summary>Full write-up, result figures and method</summary>
+    <div class="container content"><p>Multi-concept unlearning is limited by interference: removing one concept damages others. Recent work names conflicting weight updates as the obstacle without characterising their structure. This asks whether that interference is schedulable, and finds that three plausible ways to schedule it all fail while a fourth, simpler structure holds.</p>
 <p><img src="architecture.png" alt="Architecture diagram" loading="lazy"></p>
 <h3 id="the-question">The question</h3>
 <p>If interference between concepts were predictable, a multi-concept unlearning system could <strong>schedule</strong> removals to avoid it, which composes with existing operators rather than competing with them. Prediction needs structure. Three candidate structures were tested, each with multiple seeds and confidence intervals, and the bar for a claim was that the intervals be disjoint.</p>
@@ -44,8 +56,23 @@ python experiment_driftlead.py       # multi-seed test of the drift-lead claim</
 <div class="table-wrap"><table><thead><tr><th>script</th><th>runtime</th><th>outputs</th></tr></thead><tbody><tr><td><code>experiment.py</code></td><td>~5 min</td><td><code>results.json</code>, <code>figure_unlearning.png</code></td></tr><tr><td><code>experiment_interference.py</code></td><td>~2 min</td><td><code>results_interference.json</code>, <code>figure_interference.png</code></td></tr><tr><td><code>experiment_sequential.py</code></td><td>~12 min</td><td><code>results_sequential.json</code>, <code>figure_sequential.png</code></td></tr><tr><td><code>experiment_driftlead.py</code></td><td>~25 min</td><td><code>results_driftlead.json</code>, <code>figure_driftlead.png</code></td></tr></tbody></table></div>
 <p>CPU only, no download, since scikit-learn ships <code>load_digits</code>.</p>
 <h3 id="full-write-up">Full write-up</h3>
-<p>The complete report, with the sequential-removal results, the bifurcation analysis and the full error trail, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_driftlead.png" alt="Driftlead" loading="lazy"><figcaption>Driftlead</figcaption></figure><figure class="fig-card"><img src="figure_interference.png" alt="Interference" loading="lazy"><figcaption>Interference</figcaption></figure><figure class="fig-card"><img src="figure_sequential.png" alt="Sequential" loading="lazy"><figcaption>Sequential</figcaption></figure><figure class="fig-card"><img src="figure_unlearning.png" alt="Unlearning" loading="lazy"><figcaption>Unlearning</figcaption></figure></div></div><footer><div class="container">
+<p>The complete report, with the sequential-removal results, the bifurcation analysis and the full error trail, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_driftlead.png" alt="Driftlead" loading="lazy"><figcaption>Driftlead</figcaption></figure><figure class="fig-card"><img src="figure_interference.png" alt="Interference" loading="lazy"><figcaption>Interference</figcaption></figure><figure class="fig-card"><img src="figure_sequential.png" alt="Sequential" loading="lazy"><figcaption>Sequential</figcaption></figure><figure class="fig-card"><img src="figure_unlearning.png" alt="Unlearning" loading="lazy"><figcaption>Unlearning</figcaption></figure></div></div>
+  </details>
+</div>
+
+<footer><div class="container">
   Nine research projects &middot; built as static pages from each project's README.
 </div></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+  startDemo({
+    target: "demo",
+    packages: ["numpy", "matplotlib", "scikit-learn"],
+    files: ["demo_kit.py", "demo_core.py", "unlearn_np.py"],
+    binaries: ["weights.npz"]
+  });
+</script>
 </body>
 </html>
